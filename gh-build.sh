@@ -1,14 +1,38 @@
 #!/usr/bin/env bash
 
-set -x
+set -euxo pipefail
+
+upstream_url="https://github.com/89luca89/distrobox"
+version="${1:-latest}"
+
+if [[ "$version" == "latest" ]]; then
+    release_url="$(curl --fail --location --silent --show-error \
+        --output /dev/null --write-out '%{url_effective}' \
+        "${upstream_url}/releases/latest")"
+    version="${release_url##*/}"
+fi
+
+if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+    echo "Invalid Distrobox version: $version" >&2
+    exit 1
+fi
+
+echo "Building Distrobox $version"
 
 ### Clone the source
-git clone -b 1.8.2.2 --depth=1 https://github.com/89luca89/distrobox.git src
+git clone --branch "$version" --depth=1 "${upstream_url}.git" src
 mv src/* . && rm -r src
 
 ### Basic Packages
 apt -qq update
 apt -qq -yy install equivs git devscripts lintian --no-install-recommends
+
+### Set the package version
+current_version="$(dpkg-parsechangelog --show-field Version)"
+if [[ "$current_version" != "$version" ]]; then
+    dch --newversion "$version" --distribution unstable --force-bad-version --maintmaint \
+        "New upstream version $version."
+fi
 
 ### Install Dependencies
 mk-build-deps -i -t "apt-get --yes" -r

@@ -1,6 +1,13 @@
 name: Build and push packages to PackageCloud.
 
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Upstream version tag to package, or 'latest' for the newest stable release"
+        required: true
+        default: latest
+        type: string
   push:
     branches:
       - 'main'
@@ -19,7 +26,7 @@ jobs:
 
       - name: Build.
         run: |
-          sudo ./gh-build.sh
+          sudo ./gh-build.sh "${{ inputs.version || 'latest' }}"
 
       - name: Push package.
         env:
