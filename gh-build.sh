@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright 2026 <Nitrux Latinoamericana S.C. <hello@nxos.org>>
 
-set -euxo pipefail
+set -e
 
 upstream_url="https://github.com/89luca89/distrobox"
 version="${1:-latest}"
