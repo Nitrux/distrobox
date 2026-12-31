@@ -1,3 +1,10 @@
+distrobox (2.0.0-4) unstable; urgency=medium
+
+  * Keep the Go module and toolchain cache outside debhelper's temporary
+    home so dh_clean can remove the build files.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Wed, 30 Dec 2026 22:35:50 -0600
+
 distrobox (2.0.0-3) unstable; urgency=medium
 
   * Build and publish amd64 and arm64 packages on native runners.

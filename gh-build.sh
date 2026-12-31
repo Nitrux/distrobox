@@ -41,7 +41,7 @@ fi
 mk-build-deps -i --root-cmd sudo -t "apt-get --yes" -r
 
 ### Build Deb
-debuild -b -uc -us
+debuild --set-envvar=GOMODCACHE="${GOMODCACHE:-$HOME/go/pkg/mod}" -b -uc -us
 
 ### Move Deb to current directory because debuild decided
 ### that it was a GREAT IDEA TO PUT THE FILE ONE LEVEL ABOVE
