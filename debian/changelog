@@ -1,3 +1,9 @@
+distrobox (2.0.0-3) unstable; urgency=medium
+
+  * Build and publish amd64 and arm64 packages on native runners.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Wed, 30 Dec 2026 22:31:49 -0600
+
 distrobox (2.0.0-2) unstable; urgency=medium
 
   * Skip dwz for the Go binary with compressed debug sections.

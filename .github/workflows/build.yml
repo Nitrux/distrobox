@@ -16,7 +16,14 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,8 +35,14 @@ jobs:
         run: |
           ./gh-build.sh "${{ inputs.version || 'latest' }}"
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb-package-${{ matrix.arch }}
+          path: ./distrobox_*_${{ matrix.arch }}.deb
+          if-no-files-found: error
+
       - name: Push package.
         env:
           PACKAGECLOUD_TOKEN: ${{ secrets.PACKAGECLOUD_TOKEN }}
         run: |
-          package_cloud push nitrux/testing/debian/duke $(pwd)/*.deb
+          package_cloud push nitrux/testing/debian/duke ./distrobox_*_${{ matrix.arch }}.deb
