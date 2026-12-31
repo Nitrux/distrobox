@@ -9,3 +9,6 @@ export GOTOOLCHAIN := auto
 
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/distrobox -- PREFIX=/usr
+
+# The Go linker already compresses DWARF sections that dwz cannot process.
+override_dh_dwz: ;
