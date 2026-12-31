@@ -1,0 +1,31 @@
+Description: Use the portable Dup2 wrapper in the terminal test on Linux arm64.
+Forwarded: no
+--- a/pkg/containermanager/containermanager_test.go
++++ b/pkg/containermanager/containermanager_test.go
+@@ -26,6 +26,7 @@
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
++	"golang.org/x/sys/unix"
+ 
+ 	"github.com/89luca89/distrobox/pkg/containermanager"
+ )
+@@ -132,14 +133,14 @@
+ 	savedStdout, err := syscall.Dup(syscall.Stdout)
+ 	require.NoError(t, err, "dup stdout")
+ 	defer func() {
+-		_ = syscall.Dup2(savedStdin, syscall.Stdin)
+-		_ = syscall.Dup2(savedStdout, syscall.Stdout)
++		_ = unix.Dup2(savedStdin, syscall.Stdin)
++		_ = unix.Dup2(savedStdout, syscall.Stdout)
+ 		_ = syscall.Close(savedStdin)
+ 		_ = syscall.Close(savedStdout)
+ 	}()
+ 
+-	require.NoError(t, syscall.Dup2(int(devNull.Fd()), syscall.Stdin), "dup2 stdin")
+-	require.NoError(t, syscall.Dup2(int(devNull.Fd()), syscall.Stdout), "dup2 stdout")
++	require.NoError(t, unix.Dup2(int(devNull.Fd()), syscall.Stdin), "dup2 stdin")
++	require.NoError(t, unix.Dup2(int(devNull.Fd()), syscall.Stdout), "dup2 stdout")
+ 
+ 	assert.False(t, containermanager.IsTTY(),
+ 		"stdin/stdout pointing at /dev/null must not be considered a tty")
