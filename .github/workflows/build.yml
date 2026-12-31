@@ -26,7 +26,7 @@ jobs:
 
       - name: Build.
         run: |
-          sudo ./gh-build.sh "${{ inputs.version || 'latest' }}"
+          ./gh-build.sh "${{ inputs.version || 'latest' }}"
 
       - name: Push package.
         env:

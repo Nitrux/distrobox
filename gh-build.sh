@@ -27,18 +27,18 @@ git clone --branch "$version" --depth=1 "${upstream_url}.git" src
 mv src/* . && rm -r src
 
 ### Basic Packages
-apt -qq update
-apt -qq -yy install equivs git devscripts lintian --no-install-recommends
+sudo apt -qq update
+sudo apt -qq -yy install equivs git devscripts lintian --no-install-recommends
 
 ### Set the package version
 current_version="$(dpkg-parsechangelog --show-field Version)"
-if [[ "$current_version" != "$version" ]]; then
+if [[ "${current_version%-*}" != "$version" ]]; then
     dch --newversion "$version" --distribution unstable --force-bad-version --maintmaint \
         "New upstream version $version."
 fi
 
 ### Install Dependencies
-mk-build-deps -i -t "apt-get --yes" -r
+mk-build-deps -i --root-cmd sudo -t "apt-get --yes" -r
 
 ### Build Deb
 debuild -b -uc -us
