@@ -1,7 +1,11 @@
 #!/usr/bin/make -f
 
+include /usr/share/dpkg/pkg-info.mk
+export VERSION := $(DEB_VERSION_UPSTREAM)
+export GOTOOLCHAIN := auto
+
 %:
 	dh $@
 
-override_dh_install:
-	./install -P debian/distrobox/usr
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/distrobox -- PREFIX=/usr

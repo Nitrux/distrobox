@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: Uri Herrera <uri_herrera@nxos.org>
 Build-Depends:
  debhelper-compat (= 13),
+ golang-go (>= 2:1.21~),
 Standards-Version: 4.6.2
 Homepage: https://distrobox.privatedns.org/
 Vcs-Browser: https://github.com/Nitrux/distrobox
@@ -11,7 +12,7 @@ Vcs-Git: https://github.com/89luca89/distrobox.git
 Rules-Requires-Root: no
 
 Package: distrobox
-Architecture: all
+Architecture: any
 Depends:
  podman | docker.io,
  ${misc:Depends}, passt
